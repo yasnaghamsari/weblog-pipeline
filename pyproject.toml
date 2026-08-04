@@ -1,0 +1,9 @@
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[project]
+name = "weblog-pipeline"
+version = "0.1.0"
+description = "A small PySpark medallion (bronze/silver/gold) pipeline that parses and analyzes web server access logs."
+requires-python = ">=3.9"

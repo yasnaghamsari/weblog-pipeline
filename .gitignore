@@ -1,0 +1,14 @@
+data/
+!data/.gitkeep
+*.parquet
+*.zip
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+spark-warehouse/
+derby.log
+metastore_db/
+.ipynb_checkpoints/

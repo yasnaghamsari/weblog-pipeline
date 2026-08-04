@@ -1,0 +1,28 @@
+spark:
+  app_name: "WebLogAnalysisPipeline"
+  master: "local[*]"
+  shuffle_partitions: 8
+
+paths:
+  raw_log_path: "data/raw/access.log"
+  bronze_path: "data/bronze/web_logs"
+  silver_path: "data/silver/web_logs_partitioned"
+  gold_path: "data/gold/analytics"
+  bad_records_path: "data/quarantine/bad_records"
+
+parsing:
+  # NCSA combined/common log format timestamp, e.g. 01/Jul/1995:00:00:01 -0400
+  timestamp_format: "dd/MMM/yyyy:HH:mm:ss Z"
+  valid_http_methods:
+    - GET
+    - POST
+    - PUT
+    - DELETE
+    - HEAD
+    - OPTIONS
+    - PATCH
+    - CONNECT
+
+output:
+  repartition_silver: 10
+  repartition_gold: 1
